@@ -540,14 +540,23 @@ javac -Xlint:all -d out src/*.java tests/*.java
 java -cp out QuizModelTest
 ```
 
-A self-contained Linux executable is included in the submission package as `CodeQuiz-linux.zip`. It bundles a private Java runtime, so it runs on machines without a JDK installed:
+Self-contained executables are included in the submission package so the application runs on machines without a JDK installed.
+
+On Linux, `CodeQuiz-linux.zip` bundles a private Java runtime:
 
 ```bash
 unzip CodeQuiz-linux.zip
 ./CodeQuiz/bin/CodeQuiz
 ```
 
-The executable was produced with `jpackage --type app-image` from the same sources listed above.
+On Windows, `CodeQuiz-windows.zip` bundles a private Java runtime and a launcher:
+
+```bat
+unzip CodeQuiz-windows.zip
+CodeQuiz\CodeQuiz.bat
+```
+
+Both packages were produced with `jpackage --type app-image` and a bundled JRE from the same sources listed above.
 
 # APPENDIX B: TEST MATRIX
 
