@@ -3,3 +3,6 @@ out/
 build/
 quiz-results.txt
 flashdrive/
+tools/
+dist/
+build/

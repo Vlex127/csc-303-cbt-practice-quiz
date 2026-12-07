@@ -540,6 +540,15 @@ javac -Xlint:all -d out src/*.java tests/*.java
 java -cp out QuizModelTest
 ```
 
+A self-contained Linux executable is included in the submission package as `CodeQuiz-linux.zip`. It bundles a private Java runtime, so it runs on machines without a JDK installed:
+
+```bash
+unzip CodeQuiz-linux.zip
+./CodeQuiz/bin/CodeQuiz
+```
+
+The executable was produced with `jpackage --type app-image` from the same sources listed above.
+
 # APPENDIX B: TEST MATRIX
 
 | Test | Input or Method | Expected Result |
