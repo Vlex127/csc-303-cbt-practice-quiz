@@ -4,11 +4,30 @@ Group Project — CSC 303
 
 CodeQuiz: terminal-based Java | Question interface focus
 
-# The Problem
+# Introduction / Background
 
 - Students revise with unmarked questions and wait too long for feedback.
 - Practice needs timing, scoring, and progress — without extra setup.
-- Simple terminal tools can still give immediate correction.
+- Computer-based testing gives immediate correction on any Java environment.
+- Java's console, collections, and file APIs make a dependency-free quiz possible.
+
+# Statement of the Problem
+
+- Manual practice is slow to mark and hard to compare across attempts.
+- An object-oriented project must prove the interface is real, not cosmetic.
+- If the engine uses type checks everywhere, the `Question` interface becomes decoration.
+- Timing and scoring must live in one model, not be copied into every screen.
+
+# Aim and Objectives
+
+**Aim:** design and implement a Java CBT practice application that demonstrates object-oriented programming.
+
+- Define one `Question` interface for every question type
+- Implement Multiple Choice, True/False, and Fill-in-the-Blank classes
+- Store all types polymorphically in a `List<Question>`
+- Evaluate answers through each question's own `checkAnswer()`
+- Provide timing, scoring, filters, and persistent score history
+- Verify everything with dependency-free automated tests
 
 # The Solution
 
@@ -69,13 +88,6 @@ One interface, three implementations, one engine.
 - 12 model tests
 - Console smoke test for a full session
 - Regression tests for timing, malformed history, validation, and persistence
-
-# Why It Matters
-
-- Faster feedback loop for students
-- Clear percentage scoring
-- The interface design is the assignment — and it is real, not cosmetic
-- One simple terminal workflow on any Java environment
 
 # Roadmap
 
