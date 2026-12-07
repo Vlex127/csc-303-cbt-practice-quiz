@@ -14,6 +14,7 @@ CodeQuiz is a terminal-based Java computer-based testing practice application bu
 - Session scoring with student and settings snapshots
 - Persistent score history with malformed-record, write-error, and read-error reporting
 - Dependency-free regression tests
+- Slides styled with the LASU logo and full team member list
 
 ## OOP Structure
 
@@ -74,18 +75,5 @@ Malformed saved records are reported when history is displayed; write failures a
 - [`SLIDES.md`](SLIDES.md)
 - [`SLIDES.pptx`](SLIDES.pptx)
 - [`SLIDES.pdf`](SLIDES.pdf)
-
-Regenerating the Office and PDF files requires `pandoc`, `python-docx`, `python-pptx`, and LibreOffice with Python UNO support:
-
-```bash
-pandoc PROJECT_DOCUMENT.md -o PROJECT_DOCUMENT.docx
-python tools/format_document.py PROJECT_DOCUMENT.docx
-python tools/update_indexes.py PROJECT_DOCUMENT.docx PROJECT_DOCUMENT.pdf
-
-pandoc SLIDES.md --slide-level=1 -t pptx -o SLIDES.pptx
-python tools/add_slide_images.py SLIDES.pptx assets/screenshots
-python tools/style_slides.py SLIDES.pptx
-soffice --headless --convert-to pdf --outdir . SLIDES.pptx
-```
 
 Repository: https://github.com/Vlex127/csc-303-cbt-practice-quiz

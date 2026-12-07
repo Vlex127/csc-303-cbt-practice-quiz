@@ -27,15 +27,15 @@ Group members are listed in Appendix C.
 :::
 
 ::: {custom-style="Title Page Center"}
-PROJECT SUPERVISOR: ______________________________
+PROJECT SUPERVISOR: DR AJABE
 :::
 
 ::: {custom-style="Title Page Center"}
-COURSE LECTURER: ______________________________
+COURSE LECTURER: DR AJABE
 :::
 
 ::: {custom-style="Title Page Center"}
-HEAD OF DEPARTMENT: ______________________________
+HEAD OF DEPARTMENT: DR RAJI
 :::
 
 ::: {custom-style="Title Page Center"}
@@ -50,9 +50,9 @@ We hereby declare that this project titled "CodeQuiz: A Computer-Based Testing P
 
 **DECLARED BY:**
 
-Name: ____________________    Signature: ____________    Date: __________
+Name: IWUNO, CHUKWUEBUKA VINCENT (240591107)    Signature: ____________    Date: 8 DECEMBER 2026
 
-Group Representative: ____________________    Signature: ____________    Date: __________
+Group Representative: IWUNO, CHUKWUEBUKA VINCENT (240591107)    Signature: ____________    Date: 8 DECEMBER 2026
 
 ::: {custom-style="Front Heading"}
 CERTIFICATION
@@ -60,11 +60,11 @@ CERTIFICATION
 
 This is to certify that this project was carried out by the CSC 303 group in the Department of Computer Science, Faculty of Computing Science, Lagos State University, Ojo, for the CSC 303 course.
 
-Project Supervisor: ____________________    Signature: ____________    Date: __________
+Project Supervisor: DR AJABE    Signature: ____________    Date: 8 DECEMBER 2026
 
-Course Lecturer: ____________________    Signature: ____________    Date: __________
+Course Lecturer: DR AJABE    Signature: ____________    Date: 8 DECEMBER 2026
 
-Group Representative: ____________________    Signature: ____________    Date: __________
+Group Representative: IWUNO, CHUKWUEBUKA VINCENT (240591107)    Signature: ____________    Date: 8 DECEMBER 2026
 
 ::: {custom-style="Front Heading"}
 DEDICATION
@@ -595,3 +595,30 @@ java -cp out QuizModelTest
 | MAKINDE, THEODORE JESUSEUN | 240591125 |
 
 : Table C1: CSC 303 Group Members
+
+# APPENDIX D: SAMPLE QUIZ QUESTIONS
+
+The following table lists the eighteen practice questions defined in `QuestionBank.java`. Multiple-choice questions accept either the option number or the option text; true/false questions accept true/false aliases; fill-in-the-blank questions accept the listed answers after normalization.
+
+| No. | Type | Category | Difficulty | Question | Options | Correct Answer |
+|---|---|---|---|---|---|---|
+| 1 | Multiple Choice | OOP | Easy | Which keyword is used by a class to implement an interface? | class; implements; extends; new | implements |
+| 2 | True / False | OOP | Easy | A Java interface can contain private instance fields. | True; False | False |
+| 3 | Fill in the Blank | OOP | Medium | The OOP principle that hides fields and exposes controlled access is __________. | — | encapsulation |
+| 4 | Multiple Choice | Java Basics | Medium | Which keyword prevents a field from being reassigned after construction? | static; final; void; abstract | final |
+| 5 | True / False | Java Basics | Easy | Java is a statically typed language. | True; False | True |
+| 6 | Fill in the Blank | Java Basics | Easy | The entry point method of a Java application is __________. | — | main (main(), public static void main) |
+| 7 | Multiple Choice | Collections | Easy | Which collection stores elements in insertion order and allows duplicates? | HashSet; ArrayList; TreeSet; Map | ArrayList |
+| 8 | True / False | Collections | Medium | A HashMap allows duplicate keys. | True; False | False |
+| 9 | Fill in the Blank | Collections | Medium | The Java class used to store questions in this project is __________. | — | ArrayList (array list) |
+| 10 | True / False | OOP | Medium | A class can implement more than one interface. | True; False | True |
+| 11 | Fill in the Blank | OOP | Medium | The interface method in this project that evaluates a student's response is __________. | — | checkAnswer (checkAnswer()) |
+| 12 | Multiple Choice | OOP | Easy | Which access modifier makes a field visible only inside its own class? | public; protected; private; default | private |
+| 13 | True / False | OOP | Hard | Polymorphism lets a Question variable refer to a MultipleChoiceQuestion object. | True; False | True |
+| 14 | Fill in the Blank | OOP | Easy | The interface implemented by all question types in this project is __________. | — | Question |
+| 15 | Multiple Choice | Collections | Easy | Which collection stores key-value pairs? | ArrayList; HashMap; LinkedList; Stack | HashMap |
+| 16 | Fill in the Blank | Java Basics | Easy | The Java keyword used to create a new class instance is __________. | — | new |
+| 17 | Multiple Choice | Java Basics | Medium | Which loop is best when the number of iterations is unknown? | for; while; switch; try | while |
+| 18 | True / False | OOP | Hard | An abstract class can be instantiated directly. | True; False | False |
+
+: Table D1: Sample Quiz Questions
