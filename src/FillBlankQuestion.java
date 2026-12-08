@@ -1,7 +1,6 @@
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -15,6 +14,7 @@ public class FillBlankQuestion implements Question {
     private final QuestionCategory category;
     private final Difficulty difficulty;
     private final Set<String> acceptableAnswers = new HashSet<>();
+    private boolean lenient = true;
 
     public FillBlankQuestion(String questionText, String correctAnswer, QuestionCategory category,
                              Difficulty difficulty, String... alternateAnswers) {
@@ -43,15 +43,11 @@ public class FillBlankQuestion implements Question {
 
     private void addAnswer(String answer) {
         if (answer != null) {
-            String normalizedAnswer = normalize(answer);
+            String normalizedAnswer = AnswerRules.normalize(answer);
             if (!normalizedAnswer.isEmpty()) {
                 acceptableAnswers.add(normalizedAnswer);
             }
         }
-    }
-
-    private static String normalize(String answer) {
-        return answer.trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
     }
 
     @Override
@@ -61,7 +57,20 @@ public class FillBlankQuestion implements Question {
 
     @Override
     public boolean checkAnswer(String answer) {
-        return answer != null && acceptableAnswers.contains(normalize(answer));
+        if (answer == null || answer.isBlank()) {
+            return false;
+        }
+        for (String acceptable : acceptableAnswers) {
+            if (AnswerRules.matches(acceptable, answer, lenient)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public void setLenientAnswers(boolean lenient) {
+        this.lenient = lenient;
     }
 
     @Override

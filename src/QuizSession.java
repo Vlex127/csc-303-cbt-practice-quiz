@@ -36,6 +36,9 @@ public final class QuizSession {
         this.student = student;
         this.options = options.copy();
         this.questions = Collections.unmodifiableList(new ArrayList<>(questions));
+        for (Question question : this.questions) {
+            question.setLenientAnswers(options.isLenientAnswers());
+        }
     }
 
     public void start() {

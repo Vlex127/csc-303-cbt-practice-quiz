@@ -1,6 +1,6 @@
 # CodeQuiz
 
-CodeQuiz is a terminal-based Java computer-based testing practice application built for CSC 303. It demonstrates interfaces, implementation classes, polymorphism, encapsulation, collections, and console input/output. Everything runs from the command line; there is no graphical interface.
+CodeQuiz is a Java computer-based testing practice application built for CSC 303. It demonstrates interfaces, implementation classes, polymorphism, encapsulation, collections, and console input/output. It ships with two front-ends sharing the same model: an interactive terminal UI and a Swing desktop GUI.
 
 ## Highlights
 
@@ -13,6 +13,8 @@ CodeQuiz is a terminal-based Java computer-based testing practice application bu
 - Per-question countdown reporting
 - Session scoring with student and settings snapshots
 - Persistent score history with malformed-record, write-error, and read-error reporting
+- Answer rules: case-insensitive, whitespace-normalized matching with optional typo tolerance
+- Swing GUI front-end alongside the terminal UI
 - Dependency-free regression tests
 - Slides styled with the LASU logo and full team member list
 
@@ -27,6 +29,8 @@ CodeQuiz is a terminal-based Java computer-based testing practice application bu
 | `QuizSession` | Owns one student's questions, timer, score, and state |
 | `QuestionAttempt` | Records one submitted answer and its outcome |
 | `Quiz` | Selects questions and runs the console flow |
+| `QuizFrame` | Swing GUI front-end (same model, windowed UI) |
+| `AnswerRules` | Answer normalization and typo-tolerance matching |
 | `ScoreHistory` | Persists and reloads completed results |
 
 ## Prebuilt Executables
@@ -50,11 +54,23 @@ javac -Xlint:all -d out src/*.java
 
 ## Run
 
+Terminal UI:
+
 ```bash
 java -cp out Main
 ```
 
-The application runs interactively in your terminal. Follow the printed menu, choose settings, answer each question, and return to the menu when results are shown.
+Swing GUI:
+
+```bash
+java -cp out QuizFrame
+```
+
+Both front-ends share the same model (`QuizSession`, `QuizOptions`, `ScoreHistory`). Follow the menus, choose settings, answer each question, and return to the menu when results are shown.
+
+## Answer Rules
+
+All answers are normalized before comparison — trimmed, internal whitespace collapsed, and case ignored. Fill-in-the-blank questions additionally support **spelling tolerance** (on by default): answers within a small edit distance are accepted, so `Implement` or `encapslation` pass for `implements`/`encapsulation`. Tolerance can be switched off in settings (console option 5, or the GUI checkbox), which requires exact normalized matches. Short answers under 5 characters never get fuzzy matching.
 
 ## Test
 

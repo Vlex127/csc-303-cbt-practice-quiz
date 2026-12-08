@@ -7,6 +7,7 @@ public class QuizOptions {
     private Difficulty difficulty;
     private boolean shuffled = true;
     private int timeLimitSeconds = 20;
+    private boolean lenientAnswers = true;
 
     public QuizOptions() {
     }
@@ -16,6 +17,7 @@ public class QuizOptions {
         difficulty = source.difficulty;
         shuffled = source.shuffled;
         timeLimitSeconds = source.timeLimitSeconds;
+        lenientAnswers = source.lenientAnswers;
     }
 
     public QuizOptions copy() {
@@ -55,6 +57,16 @@ public class QuizOptions {
             throw new IllegalArgumentException("Time limit must be between 5 and 300 seconds.");
         }
         this.timeLimitSeconds = timeLimitSeconds;
+    }
+
+    public boolean isLenientAnswers() {
+        return lenientAnswers;
+    }
+
+    // When false, fill-in-the-blank answers must match exactly (after
+    // normalization); when true, minor typos are accepted.
+    public void setLenientAnswers(boolean lenientAnswers) {
+        this.lenientAnswers = lenientAnswers;
     }
 
     public boolean matches(Question question) {

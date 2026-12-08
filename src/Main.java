@@ -81,9 +81,10 @@ public class Main {
             System.out.println("2. Set category");
             System.out.println("3. Set difficulty");
             System.out.println("4. Set time limit");
-            System.out.println("5. Back to main menu");
+            System.out.println("5. Toggle spelling tolerance");
+            System.out.println("6. Back to main menu");
 
-            int choice = ConsoleInput.readInt(scanner, "Select option: ", 1, 5);
+            int choice = ConsoleInput.readInt(scanner, "Select option: ", 1, 6);
             switch (choice) {
                 case 1:
                     options.setShuffled(!options.isShuffled());
@@ -101,6 +102,11 @@ public class Main {
                     options.setTimeLimitSeconds(seconds);
                     break;
                 case 5:
+                    options.setLenientAnswers(!options.isLenientAnswers());
+                    System.out.println("Spelling tolerance is now "
+                            + (options.isLenientAnswers() ? "on (minor typos accepted)." : "off (exact answers only)."));
+                    break;
+                case 6:
                     configuring = false;
                     break;
                 default:

@@ -26,4 +26,11 @@ public interface Question {
     QuestionCategory getCategory();
 
     Difficulty getDifficulty();
+
+    /**
+     * Toggles typo-tolerant answer matching. Only question types with free
+     * text input use it; others ignore it.
+     */
+    default void setLenientAnswers(boolean lenient) {
+    }
 }
