@@ -1,0 +1,73 @@
+public class QuizOptions {
+    private QuestionCategory category;
+    private Difficulty difficulty;
+    private boolean shuffled = true;
+    private int timeLimitSeconds = 20;
+
+    public QuizOptions() {
+    }
+
+    private QuizOptions(QuizOptions source) {
+        category = source.category;
+        difficulty = source.difficulty;
+        shuffled = source.shuffled;
+        timeLimitSeconds = source.timeLimitSeconds;
+    }
+
+    public QuizOptions copy() {
+        return new QuizOptions(this);
+    }
+
+    public QuestionCategory getCategory() {
+        return category;
+    }
+
+    public void setCategory(QuestionCategory category) {
+        this.category = category;
+    }
+
+    public Difficulty getDifficulty() {
+        return difficulty;
+    }
+
+    public void setDifficulty(Difficulty difficulty) {
+        this.difficulty = difficulty;
+    }
+
+    public boolean isShuffled() {
+        return shuffled;
+    }
+
+    public void setShuffled(boolean shuffled) {
+        this.shuffled = shuffled;
+    }
+
+    public int getTimeLimitSeconds() {
+        return timeLimitSeconds;
+    }
+
+    public void setTimeLimitSeconds(int timeLimitSeconds) {
+        if (timeLimitSeconds < 5 || timeLimitSeconds > 300) {
+            throw new IllegalArgumentException("Time limit must be between 5 and 300 seconds.");
+        }
+        this.timeLimitSeconds = timeLimitSeconds;
+    }
+
+    public boolean matches(Question question) {
+        if (question == null) {
+            return false;
+        }
+        return (category == null || question.getCategory() == category)
+                && (difficulty == null || question.getDifficulty() == difficulty);
+    }
+
+    public String getSummary() {
+        String categoryName = category == null ? "All" : category.getDisplayName();
+        String difficultyName = difficulty == null ? "All" : difficulty.getDisplayName();
+        String orderName = shuffled ? "Shuffled" : "Fixed";
+        return "Category: " + categoryName
+                + " | Difficulty: " + difficultyName
+                + " | Order: " + orderName
+                + " | Limit: " + timeLimitSeconds + "s";
+    }
+}

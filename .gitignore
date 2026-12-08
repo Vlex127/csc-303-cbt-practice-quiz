@@ -1,0 +1,13 @@
+*.class
+out/
+build/
+quiz-results.txt
+flashdrive/
+tools/
+dist/
+build/
+dist-win/
+SLIDES.md
+PROJECT_DOCUMENT.md
+20261201PhishCheck_CSC333_Presentation.pdf
+20261201PhishCheck_CSC333_Research_Project_v2.pdf
