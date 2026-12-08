@@ -1,7 +1,28 @@
+/**
+ * Factory for the built-in question set.
+ *
+ * <p>Questions are defined in code rather than loaded from a file, which
+ * keeps the application dependency-free. {@link #createQuiz()} returns a
+ * {@link Quiz} pre-populated with eighteen questions spanning the
+ * {@link QuestionCategory#JAVA_BASICS}, {@link QuestionCategory#OOP}, and
+ * {@link QuestionCategory#COLLECTIONS} categories and all three
+ * {@link Difficulty} levels. The private constructor prevents instantiation;
+ * this is a utility class.
+ */
 public final class QuestionBank {
+
     private QuestionBank() {
     }
 
+    /**
+     * Builds a {@link Quiz} containing the full built-in question bank.
+     *
+     * <p>The eighteen questions cover Java basics, object-oriented
+     * programming, and collections, using all three question types:
+     * six multiple-choice, six true/false, and six fill-in-the-blank.
+     *
+     * @return a new {@link Quiz} populated with every built-in question
+     */
     public static Quiz createQuiz() {
         Quiz quiz = new Quiz();
 

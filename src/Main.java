@@ -1,6 +1,21 @@
 import java.util.Scanner;
 
+/**
+ * Application entry point and console menu controller.
+ *
+ * <p>Wires together the object graph — {@link QuestionBank} builds the
+ * {@link Quiz}, {@link QuizOptions} holds settings, {@link ScoreHistory}
+ * persists results, and a {@link Student} identifies the current player.
+ * The main loop prints the menu and dispatches the five options: start a
+ * quiz, configure settings, view history, change student, or exit.
+ */
 public class Main {
+
+    /**
+     * Runs the interactive application until the user chooses to exit.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
         Quiz quiz = QuestionBank.createQuiz();
         QuizOptions options = new QuizOptions();
@@ -46,6 +61,15 @@ public class Main {
         }
     }
 
+    /**
+     * Prints the main menu header with current student, saved-result count,
+     * active settings, and the number of questions matching those settings.
+     *
+     * @param student  the current student
+     * @param options  active quiz settings
+     * @param quiz     the question bank, used for the match count
+     * @param history  score history, used for the saved-results count
+     */
     private static void displayWelcome(Student student, QuizOptions options, Quiz quiz, ScoreHistory history) {
         System.out.println();
         System.out.println("=========================================");
@@ -63,6 +87,15 @@ public class Main {
         System.out.println("5. Exit");
     }
 
+    /**
+     * Runs the settings submenu loop until the user returns to the main menu.
+     * Supports toggling shuffle order and setting category, difficulty, and
+     * per-question time limit.
+     *
+     * @param scanner reads menu choices
+     * @param options the live settings object being edited
+     * @param quiz    the question bank, used for the match count
+     */
     private static void configureOptions(Scanner scanner, QuizOptions options, Quiz quiz) {
         boolean configuring = true;
 
@@ -105,6 +138,12 @@ public class Main {
         }
     }
 
+    /**
+     * Prompts for a question category selection.
+     *
+     * @param scanner reads the menu choice
+     * @return the chosen {@link QuestionCategory}, or {@code null} for "all"
+     */
     private static QuestionCategory chooseCategory(Scanner scanner) {
         System.out.println();
         System.out.println("Categories");
@@ -126,6 +165,12 @@ public class Main {
         }
     }
 
+    /**
+     * Prompts for a difficulty selection.
+     *
+     * @param scanner reads the menu choice
+     * @return the chosen {@link Difficulty}, or {@code null} for "all"
+     */
     private static Difficulty chooseDifficulty(Scanner scanner) {
         System.out.println();
         System.out.println("Difficulty Levels");
@@ -147,6 +192,13 @@ public class Main {
         }
     }
 
+    /**
+     * Prompts for a new student name and optional ID, then builds the
+     * {@link Student} that will appear on future results.
+     *
+     * @param scanner reads the name and ID
+     * @return the updated {@link Student}
+     */
     private static Student changeStudent(Scanner scanner) {
         String name = ConsoleInput.readRequiredText(scanner, "Student name: ");
         String studentId = ConsoleInput.readText(scanner, "Student ID (optional): ");
