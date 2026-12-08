@@ -8,16 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Persists and replays completed quiz results as plain text.
- *
- * <p>Results are appended one per line to
- * {@code ~/.csc303-cbt/quiz-results.txt} (or a custom file supplied to the
- * constructor) in the pipe-delimited format produced by
- * {@link QuizResult#toFileLine()}. On startup the file is loaded back; blank
- * lines are ignored, malformed lines are skipped and counted into a load
- * warning, and unreadable files produce a warning rather than a crash.
- * Failed writes never mark a result as saved — {@link #getLastError()}
- * reports the cause to the UI.
+ * Stores completed quiz results as one pipe-delimited line per result in
+ * ~/.csc303-cbt/quiz-results.txt. Malformed lines are skipped on load with
+ * a warning; failed writes are reported via getLastError() and never mark
+ * a result as saved.
  */
 public class ScoreHistory {
     private static final Path DEFAULT_HISTORY_FILE = Paths.get(
@@ -28,20 +22,10 @@ public class ScoreHistory {
     private String lastError;
     private String loadWarning;
 
-    /**
-     * Creates a history backed by the default user-home file.
-     */
     public ScoreHistory() {
         this(DEFAULT_HISTORY_FILE);
     }
 
-    /**
-     * Creates a history backed by the given file and loads existing records.
-     *
-     * @param historyFile the file to read and append results to; must not
-     *                    be {@code null}
-     * @throws IllegalArgumentException if {@code historyFile} is {@code null}
-     */
     public ScoreHistory(Path historyFile) {
         if (historyFile == null) {
             throw new IllegalArgumentException("History file cannot be null.");
@@ -50,18 +34,6 @@ public class ScoreHistory {
         load();
     }
 
-    /**
-     * Appends a result to the history file and records it in memory.
-     *
-     * <p>The parent directory is created if missing. The result is added to
-     * the in-memory list only after the write succeeds, so a failed write is
-     * never reported as saved.
-     *
-     * @param result the completed quiz result; must not be {@code null}
-     * @return {@code true} if the result was written and stored,
-     *         {@code false} on I/O failure (see {@link #getLastError()})
-     * @throws IllegalArgumentException if {@code result} is {@code null}
-     */
     public synchronized boolean addResult(QuizResult result) {
         if (result == null) {
             throw new IllegalArgumentException("Result cannot be null.");
@@ -85,10 +57,6 @@ public class ScoreHistory {
         }
     }
 
-    /**
-     * Prints the full history: any load warning, every stored result, and a
-     * summary with average and best percentage scores.
-     */
     public synchronized void display() {
         System.out.println();
         System.out.println("Score History");
@@ -111,47 +79,26 @@ public class ScoreHistory {
         displaySummary();
     }
 
-    /**
-     * @return the number of stored results
-     */
     public synchronized int size() {
         return results.size();
     }
 
-    /**
-     * Returns an unmodifiable snapshot of all stored results.
-     *
-     * @return copy of the result list
-     */
     public synchronized List<QuizResult> getResults() {
         return java.util.Collections.unmodifiableList(new ArrayList<>(results));
     }
 
-    /**
-     * @return the absolute, normalized history file path
-     */
     public Path getHistoryFile() {
         return historyFile;
     }
 
-    /**
-     * @return the message from the most recent failed write, or {@code null}
-     */
     public synchronized String getLastError() {
         return lastError;
     }
 
-    /**
-     * @return the warning produced while loading the file (malformed lines
-     *         or read failure), or {@code null} if loading was clean
-     */
     public synchronized String getLoadWarning() {
         return loadWarning;
     }
 
-    /**
-     * Prints average and best scores across all stored results.
-     */
     private void displaySummary() {
         double totalPercentage = 0.0;
         QuizResult bestResult = results.get(0);
@@ -174,11 +121,6 @@ public class ScoreHistory {
                 bestResult.getPercentage());
     }
 
-    /**
-     * Reads the history file and populates {@link #results}. Missing files
-     * are treated as an empty history; malformed non-blank lines are counted
-     * into {@link #loadWarning}; read failures are reported as a warning.
-     */
     private void load() {
         if (!Files.exists(historyFile)) {
             return;
